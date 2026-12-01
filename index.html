@@ -122,10 +122,30 @@ a{color:inherit}
 .verse cite{display:block;margin-top:34px;font-style:normal;font-family:var(--caps);font-weight:700;letter-spacing:.32em;font-size:14px;color:var(--gold);text-transform:uppercase}
 
 /* identification */
-.you{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:56px}
-.you article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 30px 30px 74px;position:relative;font-size:19px;box-shadow:0 20px 40px -32px rgba(58,20,24,.45)}
-.you article::before{content:"";position:absolute;left:28px;top:34px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold2);background:radial-gradient(circle,var(--gold2) 0 3px,transparent 4px)}
-.you article b{font-weight:500;color:var(--wine)}
+.you-hint{text-align:center;margin-top:34px;font-family:var(--caps);font-style:italic;font-size:21px;color:var(--gold2)}
+.you-hint svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px;animation:tap 1.8s ease-in-out infinite}
+@keyframes tap{50%{transform:translateY(3px) scale(.9)}}
+.you{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.you button{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 28px 28px 78px;position:relative;font-family:var(--body);font-size:19px;line-height:1.6;color:var(--ink);
+  box-shadow:0 20px 40px -32px rgba(58,20,24,.45);transition:background .35s,border-color .35s,color .35s,transform .25s,box-shadow .35s,opacity 1s;-webkit-tap-highlight-color:transparent}
+.you button.rv:not(.in){opacity:0;transform:translateY(28px)}
+.you button:hover{transform:translateY(-3px);border-color:var(--gold2)}
+.you button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.you button b{font-weight:500;color:var(--wine);transition:color .35s}
+.you .box{position:absolute;left:28px;top:30px;width:30px;height:30px;border-radius:8px;border:1.6px solid var(--gold2);background:var(--paper);display:grid;place-items:center;transition:background .3s,border-color .3s,transform .3s}
+.you .box svg{width:18px;height:18px;stroke:#2a0a0f;stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .05s}
+.you .for{display:block;max-height:0;overflow:hidden;opacity:0;font-family:var(--caps);font-weight:600;font-size:16px;letter-spacing:.04em;color:var(--glow);transition:max-height .45s,opacity .45s,margin .45s}
+.you .for i{font-style:normal;color:var(--on-dark2);font-weight:500}
+.you button[aria-pressed=true]{background:linear-gradient(150deg,#6b1a24,#3d0d15);border-color:transparent;color:var(--on-dark);box-shadow:0 26px 50px -24px rgba(58,20,24,.7)}
+.you button[aria-pressed=true] b{color:var(--glow)}
+.you button[aria-pressed=true] .box{background:linear-gradient(180deg,#f6dc9c,#c48f3e);border-color:transparent;transform:scale(1.08)}
+.you button[aria-pressed=true] .box svg{stroke-dashoffset:0}
+.you button[aria-pressed=true] .for{max-height:60px;opacity:1;margin-top:12px}
+.you-out{margin-top:46px;text-align:center;min-height:150px}
+.you-out .count{font-family:var(--caps);font-weight:700;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);margin-bottom:12px}
+.you-out .btn{margin-top:26px}
+.you-out>div{animation:fadeup .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
 .closing-line{margin-top:56px;text-align:center;font-family:var(--caps);font-style:italic;font-size:clamp(26px,3vw,36px);color:var(--wine);line-height:1.3}
 
 /* old vs new */
@@ -252,10 +272,10 @@ input[type=range]:focus-visible{outline:2px solid var(--gold2);outline-offset:4p
 .stack b{display:block;font-family:var(--caps);font-weight:700;font-size:21px;color:#fff;line-height:1.25}
 .stack span{font-size:15px;color:var(--on-dark2);line-height:1.45}
 .price{text-align:center;margin-top:34px}
-.price .once{font-family:var(--caps);font-weight:700;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-.price .val{font-family:var(--caps);font-weight:700;font-size:clamp(64px,7vw,92px);line-height:1;color:#fff;margin:8px 0 6px}
-.price .val sup{font-size:.36em;vertical-align:.9em;margin-right:4px;color:var(--glow)}
-.price .inst{color:var(--on-dark2);font-size:16px;margin-bottom:26px}
+.price .once{font-family:var(--caps);font-weight:700;font-size:15px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.price .val{font-family:var(--caps);font-weight:700;font-size:clamp(112px,13vw,168px);line-height:.95;margin:10px 0 10px;background:linear-gradient(180deg,#fff8e4,#f6dc9c 45%,#c48f3e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 30px rgba(224,180,100,.35))}
+.price .val sup{font-size:.32em;vertical-align:1.25em;margin-right:8px}
+.price .inst{color:var(--on-dark);font-size:19px;margin-bottom:28px}
 .price .btn{width:100%;max-width:440px}
 .secure{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--on-dark2)}
 .secure span{display:flex;align-items:center;gap:6px}
@@ -299,7 +319,7 @@ footer .script{font-size:28px;color:var(--gold)}
 .sticky{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:14px;justify-content:space-between;padding:10px 10px 10px 22px;border-radius:999px;background:rgba(20,4,8,.86);backdrop-filter:blur(12px);border:1px solid rgba(243,216,151,.25);color:var(--on-dark);
   transform:translateY(160%);transition:transform .5s cubic-bezier(.2,.7,.2,1);max-width:640px;margin:auto;box-shadow:0 20px 50px -10px rgba(0,0,0,.6)}
 .sticky.show{transform:none}
-.sticky .t{font-family:var(--caps);font-weight:700;font-size:18px;line-height:1.1}
+.sticky .t{font-family:var(--caps);font-weight:700;font-size:20px;line-height:1.1}
 .sticky .t small{display:block;font-family:var(--body);font-weight:400;font-size:12px;color:var(--on-dark2)}
 .sticky .btn{padding:13px 22px;font-size:15px}
 
@@ -314,8 +334,8 @@ footer .script{font-size:28px;color:var(--gold)}
   .hero-bg{mask-image:linear-gradient(180deg,#000,transparent 80%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%)}
   .you,.vs,.wheel-grid,.offer-box,.unity{grid-template-columns:1fr}
   .wheel-grid{gap:10px}.offer-box{gap:10px}
-  .you article{padding:24px 22px 24px 64px}
-  .you article::before{left:22px;top:28px}
+  .you button{padding:22px 20px 22px 66px;font-size:17px}
+  .you .box{left:20px;top:24px}
   .yoke{grid-template-columns:1fr;text-align:center;justify-items:center}
   .moments{grid-template-columns:repeat(2,1fr);gap:40px 10px}
   .moments::before{display:none}
@@ -383,13 +403,14 @@ footer .script{font-size:28px;color:var(--gold)}
       <p class="eyebrow rv">Antes de começar</p>
       <h2 class="h-sec rv d1" style="margin-top:16px">Talvez você tenha chegado ao fim deste ano <em>cansado.</em></h2>
     </div>
-    <div class="you">
-      <article class="rv">Só de pensar em <b>metas para janeiro</b>, você já sente o peso da culpa de fevereiro.</article>
-      <article class="rv d1">Algo terminou: <b>um emprego, um relacionamento, um sonho</b>, uma fase inteira.</article>
-      <article class="rv d2">Ou nada aconteceu, e <b>é justamente isso que pesa.</b></article>
-      <article class="rv d3">Você quer começar 2027 com <b>Deus no centro</b>, e não só no discurso.</article>
+    <p class="you-hint rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11V5a2 2 0 0 1 4 0v5l4 .8a2 2 0 0 1 1.6 2.3L18 18a3 3 0 0 1-3 3h-3.5a3 3 0 0 1-2.4-1.2L5.5 15a1.6 1.6 0 0 1 2.4-2.1L9 14"/></svg>Toque no que é verdade para você</p>
+    <div class="you" id="you">
+      <button type="button" class="rv" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Só de pensar em <b>metas para janeiro</b>, você já sente o peso da culpa de fevereiro.<span class="for"><i>Para você:</i> Encontro 01 · Cansado demais para recomeçar</span></button>
+      <button type="button" class="rv d1" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Algo terminou: <b>um emprego, um relacionamento, um sonho</b>, uma fase inteira.<span class="for"><i>Para você:</i> Encontro 09 · Redes vazias, nova tentativa</span></button>
+      <button type="button" class="rv d2" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Ou nada aconteceu, e <b>é justamente isso que pesa.</b><span class="for"><i>Para você:</i> Encontro 05 · Doze anos esperando</span></button>
+      <button type="button" class="rv d3" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Você quer começar 2027 com <b>Deus no centro</b>, e não só no discurso.<span class="for"><i>Para você:</i> Encontro 03 · A casa sobre a rocha</span></button>
     </div>
-    <p class="closing-line rv">Este devocional foi escrito para quem sente que precisa recomeçar<br>e não sabe por onde.</p>
+    <div class="you-out" id="youOut" aria-live="polite"></div>
   </div>
 </section>
 
@@ -786,6 +807,18 @@ function tick(){
   cd.innerHTML=[[d,'dias'],[h,'horas'],[m,'min'],[s,'seg']].map(([v,l])=>`<div><b>${pad(v)}</b><small>${l}</small></div>`).join('');
 }
 tick(); setInterval(tick,1000);
+
+
+// identification checkboxes
+const youOut=$('#youOut'), youBtns=$$('#you button');
+function youRender(){
+  const n=youBtns.filter(b=>b.getAttribute('aria-pressed')==='true').length;
+  if(!n){youOut.innerHTML='<div><p class="closing-line" style="margin:0">Este devocional foi escrito para quem sente que precisa recomeçar<br>e não sabe por onde.</p></div>';return}
+  const msg=n===4?'Você se viu em tudo. Respire: é exatamente para esse lugar que Jesus diz “venham”.':n===1?'Você não está sozinho nisso. Doze pessoas dos Evangelhos estiveram no mesmo lugar e recomeçaram.':'Você não está sozinho nisso. Nenhuma das doze pessoas deste livro estava pronta, e todas recomeçaram.';
+  youOut.innerHTML=`<div><p class="count">Você marcou ${n} de 4</p><p class="closing-line" style="margin:0">${msg}<br><b style="font-weight:600">Este devocional foi escrito para você.</b></p><a class="btn" href="#encontros">Conhecer os 12 encontros <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>`;
+}
+youBtns.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');if(navigator.vibrate)navigator.vibrate(12);youRender()}));
+youRender();
 
 // lightbox
 const lb=$('#lb');
