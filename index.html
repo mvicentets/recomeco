@@ -665,9 +665,9 @@ footer .script{font-size:28px;color:var(--gold)}
 <script>
 /* ===== CONFIGURAÇÃO: troque aqui o link do checkout e o preço ===== */
 const CONFIG = {
-  checkout: "#oferta",          // ex.: "https://pay.kiwify.com.br/XXXX" ou link da Hotmart
+  checkout: "https://pay.kiwify.com.br/suzlD7u",
   price: "27",                  // aparece como R$ 27
-  installments: "ou em até 3x no cartão",
+  installments: "ou em até 6x no cartão",
   startDate: "2026-12-25T00:00:00-03:00"
 };
 /* =================================================================== */
@@ -678,7 +678,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // config
 $$('.cfg-price').forEach(e=>e.textContent=CONFIG.price);
 $$('.cfg-inst').forEach(e=>e.textContent=CONFIG.installments);
-$$('a.buy').forEach(a=>{ if(!a.closest('.hero')) a.href=CONFIG.checkout; if(/^https?:/.test(CONFIG.checkout)&&!a.closest('.hero')){a.target="_blank";a.rel="noopener"} });
+$$('a.buy').forEach(a=>{ a.href=CONFIG.checkout; });
 
 // encounters data
 const PARTS=[
